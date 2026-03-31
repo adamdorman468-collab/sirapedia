@@ -1,0 +1,62 @@
+---
+import BaseHead from '../../components/BaseHead.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { SITE_TITLE } from '../../consts';
+
+import { getCollection } from 'astro:content';
+const allSahabat = await getCollection('blog');
+
+// Filter khusus kategori "Ummahatul Mukminin"
+const ummahat = allSahabat.filter(post => post.data.kategori?.includes('Ummahatul Mukminin'));
+---
+
+<!doctype html>
+<html lang="id">
+	<head>
+		<BaseHead title={`Ummahatul Mukminin - ${SITE_TITLE}`} description="Kumpulan biografi Ummahatul Mukminin, istri-istri Nabi Muhammad ﷺ" />
+	</head>
+	<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-200 transition-colors duration-300 flex flex-col min-h-screen">
+		<Header />
+		
+		<main class="flex-grow max-w-4xl mx-auto px-6 py-12 w-full">
+			<div class="mb-8">
+				<a href="/" class="inline-flex items-center text-sm font-medium text-slate-500 hover:text-rose-600 dark:text-slate-400 dark:hover:text-rose-400 transition-colors">
+					<svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+						<path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+					</svg>
+					Kembali ke Beranda
+				</a>
+			</div>
+
+			<div class="mb-10 text-center">
+				<span class="inline-block py-1 px-3 rounded-full bg-rose-100 text-rose-700 dark:bg-rose-900/30 dark:text-rose-400 text-sm font-bold uppercase tracking-wider mb-4">Kategori Wanita-wanita Mulia, Ibunya kaum mukminin dan Istri-istri tercinta Rasulullah ﷺ</span>
+				<h1 class="text-4xl md:text-5xl font-bold text-[#065f46] dark:text-emerald-400 mb-4">Ummahatul Mukminin</h1>
+				<p class="text-lg text-slate-600 dark:text-slate-400 leading-relaxed max-w-2xl mx-auto">
+					"Nabi itu (hendaknya) lebih utama bagi orang-orang mukmin dari diri mereka sendiri dan istri-istrinya adalah ibu-ibu mereka." <br/><span class="font-bold text-[#065f46] dark:text-emerald-500">(QS. Al-Ahzab: 6)</span>
+				</p>
+			</div>
+
+			{ummahat.length === 0 ? (
+				<div class="text-center p-10 bg-slate-100 dark:bg-slate-800/50 rounded-xl border border-slate-200 dark:border-slate-800">
+					<p class="text-slate-500 dark:text-slate-400 italic">Artikel untuk kategori ini sedang dalam tahap penulisan...</p>
+				</div>
+			) : (
+				<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+					{ummahat.map((istri) => (
+						<a href={`/blog/${istri.id}/`} class="p-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl hover:border-rose-500 dark:hover:border-rose-400 hover:shadow-lg hover:shadow-rose-500/10 hover:-translate-y-1 transition-all duration-300 ease-in-out group">
+							<h3 class="text-xl font-bold text-slate-800 dark:text-slate-100 group-hover:text-rose-600 dark:group-hover:text-rose-400 transition-colors duration-300 mb-1">
+								{istri.data.title}
+							</h3>
+							<p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
+								{istri.data.gelar || istri.data.description}
+							</p>
+						</a>
+					))}
+				</div>
+			)}
+		</main>
+		
+		<Footer />
+	</body>
+</html>

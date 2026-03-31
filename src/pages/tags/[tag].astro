@@ -1,0 +1,74 @@
+---
+import { getCollection } from 'astro:content';
+import BaseHead from '../../components/BaseHead.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import { SITE_TITLE } from '../../consts';
+
+export async function getStaticPaths() {
+	const allPosts = await getCollection('blog');
+	
+	// Ngumpulin semua tag unik dari semua artikel lu
+	const uniqueTags = [...new Set(allPosts.map((post) => post.data.tags || []).flat())];
+
+	return uniqueTags.map((tag) => {
+		// Nyaring artikel mana aja yang punya tag ini
+		const filteredPosts = allPosts.filter((post) => 
+			post.data.tags?.includes(tag)
+		).sort((a, b) => a.data.title.localeCompare(b.data.title));
+
+		return {
+			params: { tag: tag.toLowerCase().replace(/\s+/g, '-') },
+			props: { posts: filteredPosts, tagName: tag },
+		};
+	});
+}
+
+const { tag } = Astro.params;
+const { posts, tagName } = Astro.props;
+---
+
+<!doctype html>
+<html lang="id">
+	<head>
+		<BaseHead title={`Kategori: ${tagName} - ${SITE_TITLE}`} description={`Daftar Sahabat Nabi dengan kategori ${tagName}`} />
+	</head>
+	<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-200 transition-colors duration-300">
+		<Header />
+		<main class="max-w-4xl mx-auto py-12 px-6">
+			<div class="mb-8">
+				<a href="/blog" class="inline-flex items-center gap-2 text-[#065f46] dark:text-emerald-500 hover:text-[#022c22] dark:hover:text-emerald-300 transition-colors font-semibold text-lg no-underline">
+					<span>&larr;</span> Kembali 
+				</a>
+			</div>
+
+			<div class="mb-10 border-b-2 border-slate-200 dark:border-slate-800 pb-6">
+				<h1 class="text-4xl font-bold text-slate-800 dark:text-slate-100 mb-2">
+					Menampilkan Kategori: <span class="text-[#065f46] dark:text-emerald-400">#{tagName}</span>
+				</h1>
+				<p class="text-slate-600 dark:text-slate-400 text-lg">Ditemukan {posts.length} profil sahabat.</p>
+			</div>
+			
+			<div class="grid gap-6 md:grid-cols-2">
+				{posts.map((post) => (
+					<a href={`/blog/${post.id}/`} class="block group no-underline">
+						<div class="bg-white dark:bg-slate-900 p-6 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800 group-hover:shadow-md group-hover:border-[#065f46] dark:group-hover:border-emerald-500 transition-all flex items-center gap-4">
+							<div class="w-16 h-16 rounded-full bg-slate-200 dark:bg-slate-700 flex-shrink-0 flex items-center justify-center border-2 border-slate-100 dark:border-slate-800">
+								<span class="text-xs text-slate-500">Foto</span>
+							</div>
+							<div class="flex-1">
+								<h4 class="text-xl font-bold text-slate-800 dark:text-slate-100 group-hover:text-[#065f46] dark:group-hover:text-emerald-400 mb-1 mt-0">
+									{post.data.title}
+								</h4>
+								<p class="text-slate-600 dark:text-slate-400 text-sm m-0 line-clamp-2">
+									{post.data.description}
+								</p>
+							</div>
+						</div>
+					</a>
+				))}
+			</div>
+		</main>
+		<Footer />
+	</body>
+</html>

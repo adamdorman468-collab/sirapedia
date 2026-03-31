@@ -1,0 +1,136 @@
+---
+import { getCollection } from 'astro:content';
+
+// Ambil semua data sahabat untuk mesin pencari
+const posts = await getCollection('blog');
+const searchData = posts.map(post => ({
+	title: post.data.title,
+	slug: `/blog/${post.id}/`,
+	desc: post.data.description,
+    tags: post.data.tags?.join(' ') || ''
+}));
+---
+
+<div id="search-backdrop" class="fixed inset-0 z-50 hidden bg-slate-900/50 dark:bg-slate-900/80 backdrop-blur-sm transition-opacity items-start justify-center pt-20 px-4">
+	
+	<div id="search-modal" class="bg-white dark:bg-slate-900 w-full max-w-2xl rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden transform scale-95 opacity-0 transition-all duration-200">
+		
+		<div class="flex items-center px-4 py-4 border-b border-slate-100 dark:border-slate-800">
+			<svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-[#065f46] dark:text-emerald-400 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+				<path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+			</svg>
+			<input 
+				type="text" 
+				id="search-input" 
+				class="w-full bg-transparent outline-none text-lg text-slate-800 dark:text-slate-100 placeholder-slate-400" 
+				placeholder="Cari nama, julukan, atau peperangan..." 
+				autocomplete="off"
+			/>
+			<button id="close-search" class="ml-3 px-2 py-1 text-xs font-bold text-slate-400 bg-slate-100 dark:bg-slate-800 rounded hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+				ESC
+			</button>
+		</div>
+
+		<div class="max-h-[60vh] overflow-y-auto bg-slate-50 dark:bg-slate-900/50 p-2">
+			<ul id="search-results" class="space-y-1">
+				</ul>
+			<div id="search-empty" class="hidden py-8 text-center text-slate-500 dark:text-slate-400">
+				Tidak menemukan sahabat dengan kata kunci tersebut.
+			</div>
+		</div>
+	</div>
+</div>
+
+<script is:inline define:vars={{ searchData }}>
+	document.addEventListener('DOMContentLoaded', () => {
+		const backdrop = document.getElementById('search-backdrop');
+		const modal = document.getElementById('search-modal');
+		const input = document.getElementById('search-input');
+		const resultsList = document.getElementById('search-results');
+		const emptyState = document.getElementById('search-empty');
+		const closeBtn = document.getElementById('close-search');
+		const triggerBtns = document.querySelectorAll('.search-trigger');
+
+		// Fungsi Buka Modal
+		const openSearch = () => {
+			backdrop.classList.remove('hidden');
+			backdrop.classList.add('flex');
+			// Animasi muncul
+			setTimeout(() => {
+				modal.classList.remove('scale-95', 'opacity-0');
+				modal.classList.add('scale-100', 'opacity-100');
+				input.focus();
+			}, 10);
+		};
+
+		// Fungsi Tutup Modal
+		const closeSearch = () => {
+			modal.classList.remove('scale-100', 'opacity-100');
+			modal.classList.add('scale-95', 'opacity-0');
+			setTimeout(() => {
+				backdrop.classList.add('hidden');
+				backdrop.classList.remove('flex');
+				input.value = '';
+				resultsList.innerHTML = '';
+				emptyState.classList.add('hidden');
+			}, 200);
+		};
+
+		// Event Listener Buka (Klik Tombol Navbar)
+		triggerBtns.forEach(btn => btn.addEventListener('click', openSearch));
+
+		// Event Listener Tutup (Klik ESC atau Background)
+		closeBtn.addEventListener('click', closeSearch);
+		backdrop.addEventListener('click', (e) => {
+			if (e.target === backdrop) closeSearch();
+		});
+
+		// Shortcut Keyboard (Ctrl+K / Cmd+K / ESC)
+		document.addEventListener('keydown', (e) => {
+			if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+				e.preventDefault();
+				openSearch();
+			}
+			if (e.key === 'Escape' && !backdrop.classList.contains('hidden')) {
+				closeSearch();
+			}
+		});
+
+		// Mesin Pencari Instan
+		input.addEventListener('input', (e) => {
+			const query = e.target.value.toLowerCase().trim();
+			resultsList.innerHTML = '';
+			
+			if (!query) {
+				emptyState.classList.add('hidden');
+				return;
+			}
+
+			// Filter data berdasarkan judul, deskripsi, atau tag
+			const filtered = searchData.filter(post => 
+				post.title.toLowerCase().includes(query) || 
+				post.desc.toLowerCase().includes(query) ||
+				post.tags.toLowerCase().includes(query)
+			);
+
+			if (filtered.length === 0) {
+				emptyState.classList.remove('hidden');
+			} else {
+				emptyState.classList.add('hidden');
+				filtered.forEach(post => {
+					const li = document.createElement('li');
+					li.innerHTML = `
+						<a href="${post.slug}" class="block p-3 rounded-lg hover:bg-white dark:hover:bg-slate-800 hover:shadow-sm border border-transparent hover:border-slate-200 dark:hover:border-slate-700 transition-all group">
+							<div class="flex items-center justify-between">
+								<h4 class="font-bold text-slate-800 dark:text-slate-200 group-hover:text-[#065f46] dark:group-hover:text-emerald-400">${post.title}</h4>
+								<svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-slate-400 opacity-0 group-hover:opacity-100 transition-opacity" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+							</div>
+							<p class="text-xs text-slate-500 dark:text-slate-400 mt-1 line-clamp-1">${post.desc}</p>
+						</a>
+					`;
+					resultsList.appendChild(li);
+				});
+			}
+		});
+	});
+</script>
