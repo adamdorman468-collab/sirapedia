@@ -3,10 +3,10 @@ import SearchModal from './SearchModal.astro';
 import HeaderLink from './HeaderLink.astro';
 ---
 
-<header class="sticky top-0 z-50 w-full border-b border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md transition-colors duration-300">
+<header id="main-header" class="sticky top-0 z-50 w-full border-b border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md transition-all duration-300">
     <nav class="flex items-center justify-between mx-auto max-w-5xl px-6 py-4">
         
-        <a href="/" class="flex items-center gap-3 group transition-all duration-300 no-underline">
+        <a href="/" class="flex items-center gap-3 group transition-all duration-300 no-underline" aria-label="Beranda SiraPedia">
             <img src="/logo.png" alt="Logo Sirapedia" class="h-10 w-auto object-contain group-hover:scale-105 transition-transform duration-300 drop-shadow-sm dark:drop-shadow-[0_0_8px_rgba(16,185,129,0.2)]" />
             <span class="font-bold text-2xl tracking-tight text-slate-900 dark:text-white hidden sm:block group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
                 Sirapedia
@@ -23,47 +23,71 @@ import HeaderLink from './HeaderLink.astro';
             <div class="hidden md:block w-px h-6 bg-slate-300 dark:bg-slate-700"></div>
 
             <div class="flex items-center gap-2">
-                <button class="search-trigger p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 hover:text-emerald-600 dark:hover:text-emerald-400 transition-all duration-300 cursor-pointer border-none flex items-center justify-center text-slate-600 dark:text-slate-300">
+                <button aria-label="Cari sahabat" class="search-trigger p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 hover:text-emerald-600 dark:hover:text-emerald-400 transition-all duration-300 cursor-pointer border-none flex items-center justify-center text-slate-600 dark:text-slate-300">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
                 </button>
 
-                <button id="themeToggle" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all duration-300 cursor-pointer border-none flex items-center justify-center text-slate-600 dark:text-slate-300 hover:text-amber-500 dark:hover:text-amber-400">
+                <button aria-label="Ganti mode gelap/terang" id="themeToggle" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all duration-300 cursor-pointer border-none flex items-center justify-center text-slate-600 dark:text-slate-300 hover:text-amber-500 dark:hover:text-amber-400">
                     <svg class="dark:hidden w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
                     <svg class="hidden dark:inline w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
                 </button>
 
-                <button id="mobileMenuBtn" class="md:hidden p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all duration-300 text-slate-600 dark:text-slate-300">
+                <button aria-label="Buka menu navigasi" id="mobileMenuBtn" class="md:hidden p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all duration-300 text-slate-600 dark:text-slate-300">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" /></svg>
                 </button>
             </div>
         </div>
     </nav>
 
-    <div id="mobileMenu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-6 py-4 flex flex-col gap-4 font-medium text-slate-600 dark:text-slate-300 shadow-lg">
-        <a href="/" class="hover:text-emerald-600 dark:hover:text-emerald-400 py-2">Beranda</a>
-        <a href="/blog" class="hover:text-emerald-600 dark:hover:text-emerald-400 py-2">Daftar Sahabat</a>
-        <a href="/about" class="hover:text-emerald-600 dark:hover:text-emerald-400 py-2">Tentang Kami</a>
+    <div id="mobileMenu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-6 py-4 flex-col gap-4 font-medium text-slate-600 dark:text-slate-300 shadow-lg">
+        <a href="/" class="mobile-link hover:text-emerald-600 dark:hover:text-emerald-400 py-2 border-b border-slate-100 dark:border-slate-800">Beranda</a>
+        <a href="/blog" class="mobile-link hover:text-emerald-600 dark:hover:text-emerald-400 py-2 border-b border-slate-100 dark:border-slate-800">Daftar Sahabat</a>
+        <a href="/about" class="mobile-link hover:text-emerald-600 dark:hover:text-emerald-400 py-2">Tentang Kami</a>
     </div>
 
     <SearchModal />
 </header>
 
 <script>
-    // Event listener pakai astro:page-load agar bekerja mulus dengan View Transitions
     document.addEventListener('astro:page-load', () => {
         // Toggle Theme
         const themeBtn = document.getElementById("themeToggle");
-        themeBtn?.addEventListener("click", () => {
-            const element = document.documentElement;
-            element.classList.toggle("dark");
-            localStorage.setItem("theme", element.classList.contains("dark") ? "dark" : "light");
-        });
+        if(themeBtn) {
+            themeBtn.addEventListener("click", () => {
+                const element = document.documentElement;
+                element.classList.toggle("dark");
+                localStorage.setItem("theme", element.classList.contains("dark") ? "dark" : "light");
+            });
+        }
 
         // Toggle Mobile Menu
         const mobileBtn = document.getElementById("mobileMenuBtn");
         const mobileMenu = document.getElementById("mobileMenu");
-        mobileBtn?.addEventListener("click", () => {
-            mobileMenu?.classList.toggle("hidden");
+        
+        if(mobileBtn && mobileMenu) {
+            mobileBtn.addEventListener("click", () => {
+                mobileMenu.classList.toggle("hidden");
+                mobileMenu.classList.toggle("flex");
+            });
+        }
+
+        // Tutup menu mobile saat link diklik (karena pakai View Transitions)
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu?.classList.add('hidden');
+                mobileMenu?.classList.remove('flex');
+            });
+        });
+
+        // Efek Shadow saat Scroll
+        const header = document.getElementById('main-header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 20) {
+                header?.classList.add('shadow-md');
+            } else {
+                header?.classList.remove('shadow-md');
+            }
         });
     });
 </script>
