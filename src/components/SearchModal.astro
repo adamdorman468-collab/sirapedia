@@ -42,95 +42,108 @@ const searchData = posts.map(post => ({
 </div>
 
 <script is:inline define:vars={{ searchData }}>
-	document.addEventListener('DOMContentLoaded', () => {
-		const backdrop = document.getElementById('search-backdrop');
-		const modal = document.getElementById('search-modal');
-		const input = document.getElementById('search-input');
-		const resultsList = document.getElementById('search-results');
-		const emptyState = document.getElementById('search-empty');
-		const closeBtn = document.getElementById('close-search');
-		const triggerBtns = document.querySelectorAll('.search-trigger');
+    // GANTI DOMContentLoaded JADI astro:page-load
+    document.addEventListener('astro:page-load', () => {
+        const backdrop = document.getElementById('search-backdrop');
+        const modal = document.getElementById('search-modal');
+        const input = document.getElementById('search-input');
+        const resultsList = document.getElementById('search-results');
+        const emptyState = document.getElementById('search-empty');
+        const closeBtn = document.getElementById('close-search');
+        
+        // Karena script ini jalan berulang kali tiap pindah halaman,
+        // kita perlu pastikan tombol trigger diambil ulang
+        const triggerBtns = document.querySelectorAll('.search-trigger');
 
-		// Fungsi Buka Modal
-		const openSearch = () => {
-			backdrop.classList.remove('hidden');
-			backdrop.classList.add('flex');
-			// Animasi muncul
-			setTimeout(() => {
-				modal.classList.remove('scale-95', 'opacity-0');
-				modal.classList.add('scale-100', 'opacity-100');
-				input.focus();
-			}, 10);
-		};
+        // Fungsi Buka Modal
+        const openSearch = () => {
+            if(!backdrop) return;
+            backdrop.classList.remove('hidden');
+            backdrop.classList.add('flex');
+            setTimeout(() => {
+                modal.classList.remove('scale-95', 'opacity-0');
+                modal.classList.add('scale-100', 'opacity-100');
+                input.focus();
+            }, 10);
+        };
 
-		// Fungsi Tutup Modal
-		const closeSearch = () => {
-			modal.classList.remove('scale-100', 'opacity-100');
-			modal.classList.add('scale-95', 'opacity-0');
-			setTimeout(() => {
-				backdrop.classList.add('hidden');
-				backdrop.classList.remove('flex');
-				input.value = '';
-				resultsList.innerHTML = '';
-				emptyState.classList.add('hidden');
-			}, 200);
-		};
+        // Fungsi Tutup Modal
+        const closeSearch = () => {
+            if(!modal) return;
+            modal.classList.remove('scale-100', 'opacity-100');
+            modal.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                backdrop.classList.add('hidden');
+                backdrop.classList.remove('flex');
+                input.value = '';
+                resultsList.innerHTML = '';
+                emptyState.classList.add('hidden');
+            }, 200);
+        };
 
-		// Event Listener Buka (Klik Tombol Navbar)
-		triggerBtns.forEach(btn => btn.addEventListener('click', openSearch));
+        // Hapus event listener lama biar gak dobel pas pindah halaman
+        triggerBtns.forEach(btn => {
+            // Clone node untuk mereset event listener
+            const newBtn = btn.cloneNode(true);
+            btn.parentNode.replaceChild(newBtn, btn);
+            newBtn.addEventListener('click', openSearch);
+        });
 
-		// Event Listener Tutup (Klik ESC atau Background)
-		closeBtn.addEventListener('click', closeSearch);
-		backdrop.addEventListener('click', (e) => {
-			if (e.target === backdrop) closeSearch();
-		});
+        // Event Listener Tutup (Klik ESC atau Background)
+        if(closeBtn) closeBtn.addEventListener('click', closeSearch);
+        if(backdrop) {
+            backdrop.addEventListener('click', (e) => {
+                if (e.target === backdrop) closeSearch();
+            });
+        }
 
-		// Shortcut Keyboard (Ctrl+K / Cmd+K / ESC)
-		document.addEventListener('keydown', (e) => {
-			if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
-				e.preventDefault();
-				openSearch();
-			}
-			if (e.key === 'Escape' && !backdrop.classList.contains('hidden')) {
-				closeSearch();
-			}
-		});
+        // Shortcut Keyboard (Ctrl+K / Cmd+K / ESC)
+        document.addEventListener('keydown', (e) => {
+            if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+                e.preventDefault();
+                openSearch();
+            }
+            if (e.key === 'Escape' && backdrop && !backdrop.classList.contains('hidden')) {
+                closeSearch();
+            }
+        });
 
-		// Mesin Pencari Instan
-		input.addEventListener('input', (e) => {
-			const query = e.target.value.toLowerCase().trim();
-			resultsList.innerHTML = '';
-			
-			if (!query) {
-				emptyState.classList.add('hidden');
-				return;
-			}
+        // Mesin Pencari Instan
+        if(input) {
+            input.addEventListener('input', (e) => {
+                const query = e.target.value.toLowerCase().trim();
+                resultsList.innerHTML = '';
+                
+                if (!query) {
+                    emptyState.classList.add('hidden');
+                    return;
+                }
 
-			// Filter data berdasarkan judul, deskripsi, atau tag
-			const filtered = searchData.filter(post => 
-				post.title.toLowerCase().includes(query) || 
-				post.desc.toLowerCase().includes(query) ||
-				post.tags.toLowerCase().includes(query)
-			);
+                const filtered = searchData.filter(post => 
+                    post.title.toLowerCase().includes(query) || 
+                    post.desc.toLowerCase().includes(query) ||
+                    post.tags.toLowerCase().includes(query)
+                );
 
-			if (filtered.length === 0) {
-				emptyState.classList.remove('hidden');
-			} else {
-				emptyState.classList.add('hidden');
-				filtered.forEach(post => {
-					const li = document.createElement('li');
-					li.innerHTML = `
-						<a href="${post.slug}" class="block p-3 rounded-lg hover:bg-white dark:hover:bg-slate-800 hover:shadow-sm border border-transparent hover:border-slate-200 dark:hover:border-slate-700 transition-all group">
-							<div class="flex items-center justify-between">
-								<h4 class="font-bold text-slate-800 dark:text-slate-200 group-hover:text-[#065f46] dark:group-hover:text-emerald-400">${post.title}</h4>
-								<svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-slate-400 opacity-0 group-hover:opacity-100 transition-opacity" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
-							</div>
-							<p class="text-xs text-slate-500 dark:text-slate-400 mt-1 line-clamp-1">${post.desc}</p>
-						</a>
-					`;
-					resultsList.appendChild(li);
-				});
-			}
-		});
-	});
+                if (filtered.length === 0) {
+                    emptyState.classList.remove('hidden');
+                } else {
+                    emptyState.classList.add('hidden');
+                    filtered.forEach(post => {
+                        const li = document.createElement('li');
+                        li.innerHTML = `
+                            <a href="${post.slug}" class="block p-3 rounded-lg hover:bg-white dark:hover:bg-slate-800 hover:shadow-sm border border-transparent hover:border-slate-200 dark:hover:border-slate-700 transition-all group">
+                                <div class="flex items-center justify-between">
+                                    <h4 class="font-bold text-slate-800 dark:text-slate-200 group-hover:text-[#065f46] dark:group-hover:text-emerald-400">${post.title}</h4>
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-slate-400 opacity-0 group-hover:opacity-100 transition-opacity" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+                                </div>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 line-clamp-1">${post.desc}</p>
+                            </a>
+                        `;
+                        resultsList.appendChild(li);
+                    });
+                }
+            });
+        }
+    });
 </script>

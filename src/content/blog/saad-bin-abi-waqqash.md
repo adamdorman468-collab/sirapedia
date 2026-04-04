@@ -2,7 +2,7 @@
 title: "Sa'ad bin Abi Waqqash"
 description: "Orang pertama yang melesatkan anak panah di jalan Allah, paman Rasulullah dari pihak ibu."
 pubDate: "Mar 29 2026"
-kategori : ["Muhajirin", "10 Sahabat Dijamin Surga", "Panglima Islam"]
+kategori : ["Muhajirin", "10 Sahabat Dijamin Surga", "Panglima Islam", "Ahlul Badar"]
 tags: ["Assabiqunal Awwalun", "10 Sahabat Dijamin Surga", "Muhajirin", "Ahlul Badar", "Panglima Islam"]
 ---
 

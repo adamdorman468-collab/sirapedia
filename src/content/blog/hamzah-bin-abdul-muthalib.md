@@ -2,7 +2,7 @@
 title: "Hamzah bin Abdul Muthalib"
 description: "Paman Rasulullah ﷺ sekaligus Singa Allah dan Singa Rasul-Nya yang gugur sebagai pemimpin para syuhada di Perang Uhud."
 pubDate: "Mar 31 2026"
-kategori: ["Syuhada Uhud", "Muhajirin", "Ahlul Badr"]
+kategori: ["Syuhada Uhud", "Muhajirin", "Ahlul Badar"]
 gelar: "Asadullah (Singa Allah) & Sayyidus Syuhada"
 tags: ["Paman Nabi", "Pahlawan Islam", "Syahid", "Panglima"]
 ---

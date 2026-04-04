@@ -2,7 +2,7 @@
 title: "Julaybib"
 description: "Sahabat yang secara fisik dianggap kurang menarik oleh kaumnya, namun menjadi rebutan para bidadari di langit."
 pubDate: "Mar 29 2026"
-tags: ["Anshar", "Syuhada Uhud"]
+tags: ["Anshar"]
 ---
 
 ## 📜 Profil Singkat

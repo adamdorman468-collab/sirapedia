@@ -2,7 +2,7 @@
 title: "Abdullah bin Amr bin Al-Ash"
 description: "Sahabat yang sangat rajin beribadah dan satu-satunya orang yang diizinkan Nabi ﷺ untuk menuliskan setiap sabda beliau dalam catatan pribadi."
 pubDate: "Mar 31 2026"
-kategori: ["Al-Abadillah", "Al-Muktsirun", "Muhajirin", "Al-Abadillah"]
+kategori: ["Al-Abadillah", "Muhajirin", "Al-Abadillah"]
 gelar: "Shahibush Shahifah Ash-Shadiqah"
 tags: ["Al-Abadillah", "Penulis Hadits", "Ahli Ibadah", "Muhajirin"]
 ---

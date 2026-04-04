@@ -3,7 +3,7 @@ title: "Thalhah bin Ubaidillah"
 description: "Syahid yang berjalan di muka bumi, tameng hidup Rasulullah di Perang Uhud."
 pubDate: "Mar 29 2026"
 kategori: ["10 Sahabat Dijamin Surga", "Muhajirin"]
-tags: ["Muhajirin", "10 Sahabat Dijamin Surga", "Assabiqunal Awwalun", "Syuhada Uhud"]
+tags: ["Muhajirin", "10 Sahabat Dijamin Surga", "Assabiqunal Awwalun"]
 ---
 
 ## 📜 Profil Singkat

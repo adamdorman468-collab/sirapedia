@@ -2,7 +2,7 @@
 title: "Abu Ubaidah bin Al-Jarrah"
 description: "Aminul Ummah (Orang Kepercayaan Umat), panglima penakluk Syam dan satu dari 10 sahabat yang dijamin surga."
 pubDate: "Mar 29 2026"
-kategori: ["10 Sahabat Dijamin Surga", "Muhajirin", "Panglima Islam"]
+kategori: ["10 Sahabat Dijamin Surga", "Muhajirin", "Panglima Islam", "Ahlul Badar"]
 tags: ["Muhajirin", "10 Sahabat Dijamin Surga", "Assabiqunal Awwalun", "Ahlul Badar", "Panglima Islam"]
 ---
 

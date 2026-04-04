@@ -2,7 +2,7 @@
 title: "Abdurrahman bin Auf"
 description: "Saudagar kaya raya nan dermawan, salah satu dari 10 sahabat yang dijamin masuk surga."
 pubDate: "Mar 29 2026"
-kategori: ["10 Sahabat Dijamin Surga", "Muhajirin"]
+kategori: ["10 Sahabat Dijamin Surga", "Muhajirin", "Ahlul Badar"]
 tags: ["Assabiqunal Awwalun", "10 Sahabat Dijamin Surga", "Muhajirin", "Ahlul Badar"]
 ---
 

@@ -2,6 +2,7 @@
 title: "Bilal bin Rabah"
 description: "Muadzin pertama dalam sejarah Islam, mantan budak Habasyah yang suara terompahnya terdengar di surga."
 pubDate: "Mar 29 2026"
+kategori: ["Muhajirin", "Ahlul Badar"]
 tags: ["Muhajirin", "Assabiqunal Awwalun", "Ahlul Badar"]
 ---
 

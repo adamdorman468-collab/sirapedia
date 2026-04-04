@@ -3,7 +3,7 @@ title: "Mus'ab bin Umair"
 description: "Duta pertama Islam yang mengislamkan Madinah, rela meninggalkan kekayaan melimpah demi iman."
 pubDate: "Mar 29 2026"
 kategori: ["Muhajirin"]
-tags: ["Muhajirin", "Assabiqunal Awwalun", "Syuhada Uhud"]
+tags: ["Muhajirin", "Assabiqunal Awwalun", "Syuhada Uhud", "Ahlul Badar"]
 ---
 
 ## 📜 Profil Singkat
