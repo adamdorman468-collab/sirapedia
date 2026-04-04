@@ -1,62 +1,32 @@
-# Astro Starter Kit: Blog
+# 📚 SiraPedia - Ensiklopedia Sahabat Nabi ﷺ
 
-```sh
-npm create astro@latest -- --template blog
-```
+SiraPedia adalah platform ensiklopedia statis yang didedikasikan untuk mendokumentasikan biografi, kisah kepahlawanan, dan keutamaan para Sahabat Nabi ﷺ. Proyek ini dikembangkan dan dikelola secara mandiri menggunakan **Astro**.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Seluruh konten di dalam SiraPedia disusun secara ketat berdasarkan riwayat-riwayat yang shahih dari literatur klasik yang diakui, dengan memegang teguh prinsip **Manhaj Salafus Shalih**, serta bersih dari riwayat lemah (*dha'if*), palsu (*maudhu'*), maupun kisah-kisah fiktif.
 
-Features:
+## ✨ Fitur Utama
 
-- ✅ Minimal styling (make it your own!)
-- ✅ 100/100 Lighthouse performance
-- ✅ SEO-friendly with canonical URLs and Open Graph data
-- ✅ Sitemap support
-- ✅ RSS Feed support
-- ✅ Markdown & MDX support
+- ✅ **Kecepatan Maksimal:** Menggunakan Static Site Generation (SSG) dari Astro untuk performa 100/100 Lighthouse.
+- ✅ **Manajemen Konten Mandiri:** Biografi sahabat dirender langsung dari file Markdown (`.md`) menggunakan Astro Content Collections.
+- ✅ **SEO-Friendly:** Struktur meta, URL kanonikal, dan Open Graph yang dioptimalkan.
+- ✅ **Desain Minimalis:** Fokus penuh pada keterbacaan teks dan penyampaian ilmu sejarah.
 
-## 🚀 Project Structure
+## 🚀 Tech Stack & Konfigurasi
 
-Inside of your Astro project, you'll see the following folders and files:
+- **Framework:** Astro (berbasis Blog Starter Kit)
+- **Deployment:** Platform Serverless / Static Hosting (Vercel)
+- **Struktur Data:** File Markdown lokal yang berada di `src/content/blog/`
 
-```text
-├── public/
-├── src/
-│   ├── components/
-│   ├── content/
-│   ├── layouts/
-│   └── pages/
-├── astro.config.mjs
-├── README.md
-├── package.json
-└── tsconfig.json
-```
+## 💻 CLI Commands (Personal Reference)
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+Perintah dasar untuk *maintenance* lokal:
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+| Command           | Action                                                |
+| :---------------- | :---------------------------------------------------- |
+| `npm install`     | Instalasi seluruh *dependencies* proyek.              |
+| `npm run dev`     | Menjalankan *local server* di `localhost:4321`.       |
+| `npm run build`   | Melakukan *build* file statis ke direktori `./dist/`. |
+| `npm run preview` | Melihat *preview* hasil *build* sebelum di-deploy.    |
 
-The `src/content/` directory contains "collections" of related Markdown and MDX documents. Use `getCollection()` to retrieve posts from `src/content/blog/`, and type-check your frontmatter using an optional schema. See [Astro's Content Collections docs](https://docs.astro.build/en/guides/content-collections/) to learn more.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Check out [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
-
-## Credit
-
-This theme is based off of the lovely [Bear Blog](https://github.com/HermanMartinus/bearblog/).
+---
+*SiraPedia - Membumikan kembali sejarah emas generasi terbaik umat.*
